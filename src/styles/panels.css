@@ -1,0 +1,539 @@
+/* Dark framed rails */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.panel h2 {
+  font-size: 1.65rem;
+}
+
+.muted-line {
+  color: var(--sage);
+  font-size: 1.1rem;
+  margin-top: 6px;
+}
+
+/* Left rail */
+.rail {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rail-head {
+  padding: 24px 26px 18px;
+}
+
+.case-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-list li + li {
+  border-top: 1px solid rgba(169, 182, 160, 0.55);
+}
+
+.case-list li:first-child {
+  border-top: 0;
+}
+
+.case-row {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 22px 14px 26px;
+  background: transparent;
+  border: 0;
+  border-left: 6px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ivory);
+}
+
+.case-row:hover {
+  background: rgba(194, 203, 178, 0.1);
+}
+
+.case-row.is-selected {
+  background: rgba(194, 203, 178, 0.24);
+  border-left-color: var(--lime);
+}
+
+.case-row:focus-visible {
+  outline-offset: -3px;
+}
+
+.case-subject {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.case-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  color: var(--sage);
+}
+
+.resolved-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lime);
+}
+
+.rail-art {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 8px;
+  border-top: 1px solid rgba(169, 182, 160, 0.55);
+}
+
+.rail-status {
+  position: relative;
+  z-index: 1;
+  padding: 10px 26px 0;
+  font-size: 0.9rem;
+  color: var(--sage);
+}
+
+/* Artwork height is bounded so its intrinsic size never stretches the three panels. */
+.rail-art .crew-art {
+  width: 100%;
+  flex: none;
+  height: 360px;
+  object-fit: cover;
+  object-position: center top;
+  filter: brightness(0.88);
+  transition: filter 0.6s ease;
+}
+
+.rail-art[data-lights='1'] .crew-art {
+  filter: brightness(0.97);
+}
+
+.rail-art[data-lights='2'] .crew-art {
+  filter: brightness(1.05);
+}
+
+.rail-art[data-lights='3'] .crew-art {
+  filter: brightness(1.12);
+}
+
+/* Phone-only perch copy of the dragon (the flying one is hidden on phones) */
+.perch-dragon {
+  display: none;
+}
+
+/* Paper */
+.paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 8px;
+  padding: clamp(22px, 2.4vw, 32px);
+  font-family: var(--serif);
+  min-width: 0;
+}
+
+.paper h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+}
+
+.message-meta {
+  margin-top: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--paper-line);
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  color: var(--paper-muted);
+  overflow-wrap: anywhere;
+}
+
+.message-meta p + p {
+  margin-top: 4px;
+}
+
+.message-body {
+  padding: 22px 0 18px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  flex: 0 0 auto;
+}
+
+.message-body p {
+  white-space: pre-line;
+}
+
+.message-body p + p {
+  margin-top: 20px;
+}
+
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--paper-ink);
+  border-radius: var(--radius);
+  margin-top: 4px;
+}
+
+.attachment svg {
+  flex: none;
+}
+
+.attachment-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.15rem;
+}
+
+.attachment-text small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--paper-muted);
+  margin-top: 2px;
+}
+
+.reminder {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--paper-line);
+  text-align: center;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.message > .attachment {
+  margin-bottom: 40px;
+}
+
+.message > .message-body:last-of-type {
+  margin-bottom: 40px;
+}
+
+/* Right rail */
+.desk {
+  padding: 22px;
+}
+
+.desk h2 {
+  font-size: 1.85rem;
+}
+
+.desk h3 {
+  font-size: 1.7rem;
+  margin: 22px 0 14px;
+}
+
+.evidence-list,
+.decision-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.decision-list {
+  margin-top: 0;
+}
+
+.btn-evidence,
+.btn-decision {
+  width: 100%;
+}
+
+.btn-evidence {
+  justify-content: flex-start;
+  padding-left: 22px;
+  gap: 16px;
+  min-height: 52px;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.btn-evidence .btn-label {
+  flex: 1;
+  text-align: left;
+}
+
+.done-mark {
+  color: var(--lime);
+}
+
+.btn-decision {
+  min-height: 56px;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.btn-decision.btn-muted {
+  font-weight: 600;
+}
+
+.btn-decision:disabled {
+  opacity: 0.7;
+}
+
+.btn-decision.is-chosen:disabled {
+  opacity: 1;
+  border-width: 2px;
+}
+
+.coverage {
+  color: var(--sage);
+  font-size: 1.1rem;
+  margin-top: 16px;
+}
+
+.desk-note {
+  color: var(--sage);
+  font-size: 0.92rem;
+  margin-top: 8px;
+}
+
+.locked-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sage);
+  font-size: 0.95rem;
+  margin-top: 12px;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0 0;
+}
+
+/* Debrief */
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+  margin-bottom: 6px;
+}
+
+.debrief section {
+  margin-top: 22px;
+}
+
+.debrief h3 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.debrief p {
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.debrief p + p {
+  margin-top: 10px;
+}
+
+.debrief .small-note,
+.debrief .locked-line {
+  font-family: var(--sans);
+}
+
+.debrief .small-note {
+  font-size: 0.9rem;
+  margin-top: 14px;
+}
+
+.locked-line {
+  margin-top: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--paper-line);
+  border-bottom: 1px solid var(--paper-line);
+  font-size: 1rem;
+  color: var(--paper-ink);
+}
+
+.lesson {
+  font-style: italic;
+}
+
+.compare-list,
+.missed-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.compare-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--paper-line);
+  font-family: var(--sans);
+  font-size: 0.98rem;
+}
+
+.compare-list li span:last-child {
+  font-weight: 700;
+}
+
+.missed-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.original {
+  margin-top: 22px;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  font-family: var(--sans);
+}
+
+.original summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+.original-body {
+  padding: 0 16px 16px;
+  font-family: var(--serif);
+}
+
+.original-body .message-body {
+  font-size: 1.05rem;
+}
+
+.debrief-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+/* Results */
+.results-summary {
+  padding: 26px 24px;
+}
+
+.score-list {
+  margin: 24px 0 0;
+}
+
+.score-list > div + div {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.score-list dt {
+  color: var(--sage);
+  font-size: 1.05rem;
+}
+
+.score-list dd {
+  margin: 4px 0 0;
+}
+
+.score-num {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--lime);
+}
+
+.score-of {
+  color: var(--sage);
+  font-size: 1.05rem;
+}
+
+.results-summary .small-note {
+  margin-top: 22px;
+}
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.results-review h2 + .review-list {
+  margin-top: 8px;
+}
+
+.review-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+.review-list li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.review-list h3 {
+  font-size: 1.3rem;
+}
+
+.review-list p {
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+.review-list .locked-line {
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  border: 0;
+  padding: 0;
+  margin-top: 6px;
+}
+
+.review-list .btn {
+  margin-top: 12px;
+  font-family: var(--sans);
+}
+
+.checklist {
+  margin: 12px 0 0;
+  padding-left: 1.3rem;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.checklist li + li {
+  margin-top: 8px;
+}

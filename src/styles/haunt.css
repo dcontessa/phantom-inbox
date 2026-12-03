@@ -1,0 +1,740 @@
+/*
+ * Haunted layer. Purple is reserved for the dragon's ribbons and haunted highlights.
+ * Every animation here runs only under .app[data-motion='on']. Under data-motion='off' the same
+ * elements are drawn still (a perched dragon, fully grown vines, steady eyes), so the scene is
+ * complete without motion. All decorative layers are aria-hidden and pointer-events:none.
+ */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+.haunt {
+  pointer-events: none;
+}
+
+.haunt-back {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.haunt-front {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Full-viewport cursed-office backdrop under a dark tint */
+.world {
+  position: absolute;
+  inset: -3%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.world-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 14, 14, 0.74) 0%, rgba(8, 14, 14, 0.5) 38%, rgba(8, 14, 14, 0.66) 100%);
+}
+
+/* Rails are tinted and translucent so the room shows through. The paper stays opaque. */
+.panel {
+  background: rgba(8, 15, 15, 0.74);
+  backdrop-filter: blur(3px);
+}
+
+.rail-art {
+  justify-content: flex-start;
+}
+
+.site-header,
+.hero,
+.site-footer {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+
+.site-footer {
+  color: #d3dbc4;
+}
+
+/* Header controls */
+.header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-btn[aria-pressed='true'] {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.sound-note {
+  padding: 8px 0 0;
+  color: var(--sage);
+  font-size: 0.92rem;
+}
+
+/* Fog: drifts through the room. The front layer is thin, so text stays readable. */
+.fog {
+  position: absolute;
+  left: -30vw;
+  width: 160vw;
+  border-radius: 50%;
+  filter: blur(28px);
+}
+
+.fog-a {
+  bottom: -8vh;
+  height: 40vh;
+  opacity: 0.6;
+  background: radial-gradient(ellipse at center, rgba(176, 196, 176, 0.3), transparent 68%);
+}
+
+.fog-b {
+  top: 34vh;
+  height: 32vh;
+  opacity: 0.55;
+  background: radial-gradient(ellipse at center, rgba(120, 76, 170, 0.24), transparent 66%);
+}
+
+.fog-c {
+  top: 6vh;
+  height: 28vh;
+  opacity: 0.45;
+  background: radial-gradient(ellipse at center, rgba(170, 190, 160, 0.18), transparent 66%);
+}
+
+.fog-d {
+  bottom: -6vh;
+  height: 24vh;
+  opacity: 0.22;
+  background: radial-gradient(ellipse at center, rgba(190, 205, 185, 0.4), transparent 66%);
+}
+
+/* Vines creep out of the corners and retreat */
+.vine {
+  position: absolute;
+  width: clamp(160px, 19vw, 320px);
+  height: auto;
+  overflow: visible;
+  stroke: rgba(176, 196, 110, 0.72);
+  stroke-width: 3;
+}
+
+.vine-br {
+  right: -12px;
+  bottom: -12px;
+}
+
+.vine-bl {
+  left: -12px;
+  bottom: -12px;
+  transform: scaleX(-1);
+}
+
+.vine-r {
+  right: -70px;
+  top: 30vh;
+  width: clamp(140px, 15vw, 260px);
+  transform: rotate(-90deg);
+}
+
+.vine-main,
+.vine-twig {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.vine-leaf {
+  fill: rgba(120, 150, 70, 0.72);
+  stroke: none;
+}
+
+.cobweb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(110px, 12vw, 190px);
+  stroke: rgba(226, 230, 216, 0.38);
+  stroke-width: 0.8;
+}
+
+/* Watchers in the margins */
+.eyes {
+  position: absolute;
+  display: flex;
+  gap: 7px;
+  opacity: 0.5;
+}
+
+.eyes i {
+  display: block;
+  width: 9px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d8e86a;
+  box-shadow: 0 0 8px 2px rgba(216, 232, 106, 0.55);
+}
+
+.eyes-1 {
+  left: 6px;
+  top: 38vh;
+}
+
+.eyes-2 {
+  right: 8px;
+  top: 60vh;
+}
+
+.eyes-3 {
+  left: 31vw;
+  bottom: 8px;
+}
+
+.eyes-4 {
+  right: 24vw;
+  top: 6px;
+}
+
+/* Dragon: a still perch when motion is off */
+.dragon {
+  position: absolute;
+  width: clamp(150px, 17vw, 280px);
+  left: 1.2vw;
+  top: calc(100vh - 200px);
+  opacity: 1;
+}
+
+.dragon-bob {
+  position: relative;
+}
+
+.dragon-bob img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(150, 80, 210, 0.45));
+}
+
+.dragon-trail {
+  position: absolute;
+  right: 70%;
+  top: 40%;
+  width: 62%;
+  height: auto;
+  stroke-width: 3.5;
+  opacity: 0.8;
+}
+
+.trail-a {
+  stroke: #a35ad6;
+}
+
+.trail-b {
+  stroke: #7b3fb0;
+}
+
+.perch-dragon {
+  display: none;
+}
+
+/* ---- Motion on ---- */
+.app[data-motion='on'] .world {
+  animation: world-drift 70s ease-in-out infinite alternate;
+}
+
+.app[data-motion='on'] .fog-a {
+  animation: fog-drift 38s ease-in-out infinite alternate;
+}
+
+.app[data-motion='on'] .fog-b {
+  animation: fog-drift-rev 52s ease-in-out infinite alternate;
+}
+
+.app[data-motion='on'] .fog-c {
+  animation: fog-drift 66s ease-in-out infinite alternate;
+  animation-delay: -20s;
+}
+
+.app[data-motion='on'] .fog-d {
+  animation: fog-drift-rev 44s ease-in-out infinite alternate;
+  animation-delay: -12s;
+}
+
+.app[data-motion='on'] .vine-main,
+.app[data-motion='on'] .vine-twig {
+  animation: creep 17s ease-in-out infinite alternate;
+}
+
+.app[data-motion='on'] .vine-twig {
+  animation-delay: 2.5s;
+}
+
+.app[data-motion='on'] .vine-bl .vine-main,
+.app[data-motion='on'] .vine-bl .vine-twig {
+  animation-delay: -7s;
+  animation-duration: 21s;
+}
+
+.app[data-motion='on'] .vine-r .vine-main,
+.app[data-motion='on'] .vine-r .vine-twig {
+  animation-delay: -12s;
+  animation-duration: 25s;
+}
+
+.app[data-motion='on'] .vine-leaf {
+  animation: leaf-sway 6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.app[data-motion='on'] .eyes {
+  opacity: 0;
+  animation: watch 18s ease-in-out infinite;
+}
+
+.app[data-motion='on'] .eyes-2 {
+  animation-delay: -6s;
+}
+
+.app[data-motion='on'] .eyes-3 {
+  animation-delay: -11s;
+}
+
+.app[data-motion='on'] .eyes-4 {
+  animation-delay: -15s;
+}
+
+/* The dragon weaves along a long curved route, vanishing into shadow and re-emerging */
+.app[data-motion='on'] .dragon {
+  animation: dragon-path 64s ease-in-out infinite;
+  will-change: left, top, opacity;
+  opacity: 0;
+}
+
+.app[data-motion='on'] .dragon-bob {
+  animation: dragon-weave 7.4s ease-in-out infinite;
+}
+
+.app[data-motion='on'] .dragon-bob img {
+  animation: dragon-flap 2.4s ease-in-out infinite;
+  transform-origin: 55% 60%;
+}
+
+.app[data-motion='on'] .dragon-trail path {
+  stroke-dasharray: 18 14;
+  animation: trail-flow 1.4s linear infinite;
+}
+
+.app[data-motion='on'] .perch-dragon {
+  animation: dragon-flap 3s ease-in-out infinite;
+}
+
+@keyframes world-drift {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.05) translate(-1.2%, -0.8%);
+  }
+}
+
+@keyframes fog-drift {
+  from {
+    transform: translateX(-10vw);
+  }
+  to {
+    transform: translateX(12vw);
+  }
+}
+
+@keyframes fog-drift-rev {
+  from {
+    transform: translateX(11vw);
+  }
+  to {
+    transform: translateX(-12vw);
+  }
+}
+
+@keyframes creep {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leaf-sway {
+  from {
+    transform: rotate(-6deg) scale(0.95);
+  }
+  to {
+    transform: rotate(7deg) scale(1.05);
+  }
+}
+
+@keyframes watch {
+  0%,
+  36% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  44% {
+    opacity: 0.95;
+  }
+  58% {
+    opacity: 0.95;
+    transform: scaleY(1);
+  }
+  60% {
+    transform: scaleY(0.1);
+  }
+  62% {
+    transform: scaleY(1);
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A figure-of-eight style route across the whole viewport. Frames with opacity 0 are the
+   dragon hiding in shadow; it also flips direction there, out of sight. */
+@keyframes dragon-path {
+  0% {
+    left: -22vw;
+    top: 62vh;
+    opacity: 0;
+    transform: scaleX(1) scale(0.7);
+    filter: blur(10px) brightness(0.3);
+  }
+  5% {
+    left: 3vw;
+    top: 68vh;
+    opacity: 0.9;
+    transform: scaleX(1) scale(0.9);
+    filter: blur(0) brightness(1);
+  }
+  12% {
+    left: 20vw;
+    top: 44vh;
+    opacity: 1;
+    transform: scaleX(1) scale(1);
+    filter: blur(0) brightness(1);
+  }
+  20% {
+    left: 42vw;
+    top: 14vh;
+    opacity: 1;
+    transform: scaleX(1) scale(1);
+    filter: blur(0) brightness(1);
+  }
+  27% {
+    left: 64vw;
+    top: 6vh;
+    opacity: 0.9;
+    transform: scaleX(1) scale(0.95);
+    filter: blur(0) brightness(1);
+  }
+  33% {
+    left: 84vw;
+    top: 22vh;
+    opacity: 0;
+    transform: scaleX(1) scale(0.7);
+    filter: blur(10px) brightness(0.3);
+  }
+  36% {
+    left: 90vw;
+    top: 46vh;
+    opacity: 0;
+    transform: scaleX(-1) scale(0.7);
+    filter: blur(10px) brightness(0.3);
+  }
+  43% {
+    left: 80vw;
+    top: 62vh;
+    opacity: 0.9;
+    transform: scaleX(-1) scale(0.9);
+    filter: blur(0) brightness(1);
+  }
+  51% {
+    left: 60vw;
+    top: 82vh;
+    opacity: 1;
+    transform: scaleX(-1) scale(1);
+    filter: blur(0) brightness(1);
+  }
+  59% {
+    left: 36vw;
+    top: 88vh;
+    opacity: 0.85;
+    transform: scaleX(-1) scale(1);
+    filter: blur(0) brightness(1);
+  }
+  66% {
+    left: 14vw;
+    top: 78vh;
+    opacity: 0;
+    transform: scaleX(-1) scale(0.7);
+    filter: blur(10px) brightness(0.3);
+  }
+  74% {
+    left: 12vw;
+    top: 30vh;
+    opacity: 0;
+    transform: scaleX(1) scale(0.5);
+    filter: blur(12px) brightness(0.3);
+  }
+  82% {
+    left: 22vw;
+    top: 28vh;
+    opacity: 0.8;
+    transform: scaleX(1) scale(0.8);
+    filter: blur(2px) brightness(0.8);
+  }
+  90% {
+    left: 70vw;
+    top: 36vh;
+    opacity: 0.85;
+    transform: scaleX(1) scale(0.9);
+    filter: blur(0) brightness(1);
+  }
+  100% {
+    left: 112vw;
+    top: 52vh;
+    opacity: 0;
+    transform: scaleX(1) scale(0.7);
+    filter: blur(10px) brightness(0.3);
+  }
+}
+
+@keyframes dragon-weave {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  25% {
+    transform: translateY(-5vh) rotate(6deg);
+  }
+  50% {
+    transform: translateY(2vh) rotate(-8deg);
+  }
+  75% {
+    transform: translateY(-3vh) rotate(4deg);
+  }
+}
+
+@keyframes dragon-flap {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-3px) scaleY(0.96);
+  }
+}
+
+@keyframes trail-flow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+/* ---- Optional peekaboo phrase hunt, bounded inside the dark desk rail ---- */
+.hunt {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.desk .hunt h3 {
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+}
+
+.hunt-sub {
+  color: var(--sage);
+  font-size: 0.92rem;
+}
+
+.hunt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hunt-count {
+  color: var(--lime);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* The arena clips its contents, so a target can never leave it or cover mail or controls. */
+.hunt-arena {
+  position: relative;
+  height: 180px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px dashed rgba(169, 182, 160, 0.6);
+  border-radius: var(--radius);
+  background: rgba(5, 10, 10, 0.55);
+}
+
+.hunt-arena[data-status='idle'] {
+  display: none;
+}
+
+.hunt-empty {
+  padding: 14px;
+  color: var(--sage);
+  font-size: 0.95rem;
+}
+
+.hunt-still {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.hunt-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--lime);
+  border-radius: var(--radius);
+  background: rgba(18, 30, 20, 0.95);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hunt-target:hover {
+  background: rgba(40, 60, 30, 0.95);
+}
+
+.hunt-target.is-weaving {
+  position: absolute;
+  left: 3%;
+  top: 10%;
+  max-width: 70%;
+}
+
+.hunt-target.is-still {
+  max-width: 100%;
+}
+
+.hunt-arena[data-motion='on'] .hunt-target.is-weaving {
+  animation: hunt-weave 7s ease-in-out 1 both;
+}
+
+/* Hovering or keyboard focus pauses a target so it can be caught without racing it */
+.hunt-arena[data-motion='on'] .hunt-target.is-weaving:is([data-paused='true'], :hover, :focus) {
+  animation-play-state: paused;
+}
+
+.hunt-target:focus {
+  opacity: 1 !important;
+}
+
+/* The preference sets the initial toggle to Off; an explicit user opt-in may animate the hunt. */
+@media (prefers-reduced-motion: reduce) {
+  .hunt-arena[data-motion='on'] .hunt-target.is-weaving {
+    animation: hunt-weave 7s ease-in-out 1 both !important;
+  }
+
+  .hunt-arena[data-motion='on'] .hunt-target.is-weaving:is([data-paused='true'], :hover, :focus) {
+    animation-play-state: paused !important;
+  }
+}
+
+.hunt-reveal {
+  min-height: 1.4em;
+  margin-top: 10px;
+  color: var(--ivory);
+  font-size: 0.95rem;
+}
+
+.hunt-reveal strong {
+  color: var(--lime);
+}
+
+.hunt-reveal:empty {
+  display: none;
+}
+
+@keyframes hunt-weave {
+  0% {
+    left: 3%;
+    top: 12%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  22% {
+    left: 22%;
+    top: 56%;
+    opacity: 1;
+  }
+  34% {
+    left: 6%;
+    top: 54%;
+    opacity: 0.15;
+  }
+  46% {
+    left: 24%;
+    top: 34%;
+    opacity: 1;
+  }
+  60% {
+    left: 10%;
+    top: 8%;
+    opacity: 1;
+  }
+  74% {
+    left: 22%;
+    top: 60%;
+    opacity: 0.15;
+  }
+  86% {
+    left: 8%;
+    top: 42%;
+    opacity: 1;
+  }
+  100% {
+    left: 18%;
+    top: 20%;
+    opacity: 0;
+  }
+}

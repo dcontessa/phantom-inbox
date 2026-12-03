@@ -1,0 +1,285 @@
+/* The user's year-round haunting revision: haunted type, irregular living frames and roaming spirits. */
+@font-face {
+  font-family: 'Creepster';
+  src: url('/fonts/Creepster-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.brand-name,
+.hero h1 {
+  font-family: 'Creepster', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  text-shadow: 2px 3px 0 #07100d, -1px 0 0 #abbf98, 0 0 24px #9dbb6b38;
+}
+
+.brand-name { font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.05; }
+.hero { padding-top: 22px; padding-bottom: 20px; }
+.hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem); }
+.hero .night-shift {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #d7b6f5;
+}
+
+.panel {
+  --frame-cut: polygon(1% 1.2%, 29% 0, 61% 1%, 98% 0, 100% 27%, 98.8% 61%, 100% 98.8%, 68% 100%, 35% 99%, 0 100%, 1.6% 66%, 0 31%);
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--frame-cut);
+  transform-origin: center;
+}
+.panel::before {
+  inset: -2px;
+  z-index: -2;
+  background: #a8bd91;
+  opacity: 0.7;
+}
+.panel::after {
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(155deg, #081510ed, #10131ad9 56%, #05100fe8);
+}
+.rail { overflow: visible; }
+.rail .case-row { border-radius: 2px 13px 4px 1px; }
+.rail-art { overflow: hidden; border-radius: 1% 3% 4% 2%; }
+.rail-art .crew-art { object-position: center 30%; }
+.desk { --frame-cut: polygon(2% 0, 44% 1.2%, 98.5% 0.4%, 100% 37%, 98% 70%, 100% 99%, 62% 98.7%, 3% 100%, 0 78%, 1.5% 40%); }
+
+.paper {
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+  clip-path: polygon(1% 0.7%, 14% 0, 28% 0.8%, 47% 0.2%, 64% 0.9%, 83% 0, 99.4% 0.8%, 100% 17%, 99.5% 34%, 100% 57%, 99.2% 78%, 100% 99%, 91% 98.4%, 84% 100%, 73% 98.8%, 60% 99.7%, 48% 98.6%, 36% 100%, 24% 99%, 12% 99.8%, 0.4% 98.7%, 1% 76%, 0 59%, 0.7% 37%, 0 18%);
+  background: #e9e3ce;
+}
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 4% 8%, #715c3150, transparent 24%), radial-gradient(ellipse at 100% 82%, #65512c40, transparent 29%), repeating-linear-gradient(0deg, transparent 0 3px, #6b512505 3px 4px);
+}
+
+.app[data-motion='on'] .panel::before { animation: restless-frame 9s ease-in-out infinite alternate; }
+.app[data-motion='on'] .panel::after { animation: restless-surface 11s ease-in-out -3s infinite alternate-reverse; }
+.app[data-motion='on'] .desk::before { animation-delay: -4s; }
+.app[data-motion='on'] .paper::before { animation: paper-shadow 13s ease-in-out infinite alternate; }
+@keyframes restless-frame {
+  from { transform: skewY(-0.6deg) translateY(-2px); opacity: 0.63; }
+  to { transform: skewY(0.7deg) translateY(3px); opacity: 0.95; }
+}
+@keyframes restless-surface {
+  from { transform: skewY(-0.6deg) translateY(-2px); }
+  to { transform: skewY(0.7deg) translateY(3px); }
+}
+@keyframes paper-shadow { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* A front-and-centre troublemaker, visible for most of each quick, swooping circuit. */
+.dragon { width: clamp(180px, 21vw, 320px); }
+.app[data-motion='on'] .dragon { animation: dragon-path 22s ease-in-out -2s infinite; }
+.app[data-motion='on'] .dragon-bob { animation-duration: 3.6s; }
+@keyframes dragon-path {
+  0% { left: -20vw; top: 20vh; opacity: 0; transform: scaleX(1) rotate(-12deg) scale(0.8); filter: blur(5px); }
+  9% { left: 12vw; top: 13vh; opacity: 1; transform: scaleX(1) rotate(8deg) scale(1); filter: blur(0); }
+  22% { left: 47vw; top: 48vh; opacity: 1; transform: scaleX(1) rotate(-10deg) scale(1.1); filter: blur(0); }
+  34% { left: 77vw; top: 17vh; opacity: 1; transform: scaleX(1) rotate(-15deg) scale(0.9); filter: blur(0); }
+  40% { left: 97vw; top: 35vh; opacity: 0; transform: scaleX(1) scale(0.7); filter: blur(6px); }
+  43% { left: 86vw; top: 56vh; opacity: 0; transform: scaleX(-1) scale(0.8); filter: blur(4px); }
+  50% { left: 63vw; top: 60vh; opacity: 1; transform: scaleX(-1) rotate(8deg) scale(1.05); filter: blur(0); }
+  64% { left: 32vw; top: 21vh; opacity: 1; transform: scaleX(-1) rotate(-10deg) scale(1); filter: blur(0); }
+  77% { left: 4vw; top: 43vh; opacity: 1; transform: scaleX(-1) rotate(8deg) scale(0.9); filter: blur(0); }
+  84% { left: -22vw; top: 56vh; opacity: 0; transform: scaleX(-1) scale(0.7); filter: blur(6px); }
+  88% { left: -22vw; top: 18vh; opacity: 0; transform: scaleX(1) scale(0.8); filter: blur(5px); }
+  100% { left: -20vw; top: 20vh; opacity: 0; transform: scaleX(1) rotate(-12deg) scale(0.8); filter: blur(5px); }
+}
+
+.apparition {
+  position: absolute;
+  width: clamp(110px, 14vw, 210px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.apparition img { width: 100%; filter: drop-shadow(0 0 14px #accbb555); }
+.apparition-one { left: 2vw; top: 18vh; }
+.apparition-two { left: 65vw; top: 28vh; width: clamp(100px, 12vw, 185px); }
+.apparition-three { left: 43vw; top: 52vh; width: clamp(90px, 10vw, 160px); }
+.apparition-two img { filter: hue-rotate(58deg) drop-shadow(0 0 14px #ac81ca55); transform: scaleX(-1); }
+.app[data-motion='on'] .apparition-one { animation: apparition-roam 17s ease-in-out -4s infinite; }
+.app[data-motion='on'] .apparition-two { animation: apparition-roam 21s ease-in-out -13s infinite reverse; }
+.app[data-motion='on'] .apparition-three { animation: apparition-loom 19s ease-in-out -8s infinite; }
+.app[data-motion='off'] .apparition-one,
+.app[data-motion='off'] .apparition-two { opacity: 0.2; }
+@keyframes apparition-roam {
+  0%, 100% { transform: translate(0, 15vh) scale(0.55) rotate(-12deg); opacity: 0; }
+  18% { transform: translate(6vw, 1vh) scale(0.85) rotate(5deg); opacity: 0.7; }
+  44% { transform: translate(19vw, -12vh) scale(1.1) rotate(-6deg); opacity: 0.78; }
+  69% { transform: translate(9vw, 17vh) scale(0.9) rotate(9deg); opacity: 0.56; }
+  86% { transform: translate(1vw, 34vh) scale(0.6) rotate(-7deg); opacity: 0; }
+}
+@keyframes apparition-loom {
+  0%, 27%, 100% { transform: translateY(10vh) scale(0.4); opacity: 0; }
+  49% { transform: translateY(-4vh) scale(1.1) rotate(5deg); opacity: 0.65; }
+  68% { transform: translateY(-20vh) scale(0.7) rotate(-8deg); opacity: 0.4; }
+  87% { transform: translateY(-35vh) scale(0.45); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .hero h1 { font-size: clamp(2.4rem, 10vw, 3.8rem); }
+  .hero .night-shift { font-size: 0.65rem; letter-spacing: 0.17em; }
+  .app[data-motion='on'] .haunt-front .dragon { display: block; width: 148px; }
+  .app[data-motion='on'] .perch-dragon { display: none; }
+  .apparition { width: 100px; }
+  .apparition-three { display: none; }
+}
+
+/* Initial motion preference is respected. These decorative effects run only after explicit opt-in. */
+@media (prefers-reduced-motion: reduce) {
+  .app[data-motion='on'] .panel::before { animation: restless-frame 9s ease-in-out infinite alternate !important; }
+  .app[data-motion='on'] .panel::after { animation: restless-surface 11s ease-in-out -3s infinite alternate-reverse !important; }
+  .app[data-motion='on'] .paper::before { animation: paper-shadow 13s ease-in-out infinite alternate !important; }
+}
+
+.ghost-cat {
+  position: absolute;
+  width: clamp(120px, 15vw, 220px);
+  left: 76vw;
+  top: 73vh;
+  opacity: 0.8;
+}
+.ghost-cat img { width: 100%; filter: drop-shadow(0 0 12px #b4c78550); }
+.app[data-motion='on'] .ghost-cat { animation: cat-prowl 26s ease-in-out -7s infinite; }
+@keyframes cat-prowl {
+  0%, 7% { left: 102vw; top: 70vh; opacity: 0; transform: scaleX(1) rotate(-8deg); }
+  14%, 27% { left: 74vw; top: 65vh; opacity: 0.95; transform: scaleX(1) rotate(4deg); }
+  33% { left: 51vw; top: 47vh; opacity: 0.9; transform: scaleX(1) rotate(-15deg); }
+  42%, 53% { left: 13vw; top: 73vh; opacity: 0.85; transform: scaleX(1) rotate(3deg); }
+  59% { left: -20vw; top: 78vh; opacity: 0; transform: scaleX(1) rotate(-8deg); }
+  64% { left: -20vw; top: 65vh; opacity: 0; transform: scaleX(-1) rotate(5deg); }
+  73%, 81% { left: 6vw; top: 63vh; opacity: 0.9; transform: scaleX(-1) rotate(-5deg); }
+  91% { left: 52vw; top: 49vh; opacity: 0.8; transform: scaleX(-1) rotate(8deg); }
+  100% { left: 102vw; top: 70vh; opacity: 0; transform: scaleX(-1) rotate(-8deg); }
+}
+@media (max-width: 767px) { .ghost-cat { width: 120px; } }
+
+/* Independent, intermittent shudders: the user explicitly asked for all three panels to shake. */
+.workspace > .rail { --shudder-time: 11s; --shudder-delay: -3s; }
+.workspace > .paper { --shudder-time: 15s; --shudder-delay: -9s; }
+.workspace > .desk { --shudder-time: 13s; --shudder-delay: -6s; }
+.app[data-motion='on'] .workspace > :is(.panel, .paper) {
+  transform-origin: 50% 15%;
+  animation: possessed-panel var(--shudder-time) ease-in-out var(--shudder-delay) infinite;
+}
+.app[data-motion='on'] .workspace > :is(.panel, .paper):is(:hover, :focus-within) {
+  animation-play-state: paused;
+}
+@keyframes possessed-panel {
+  0%, 22%, 48%, 76%, 100% { transform: translate(0, 0) rotate(-0.15deg); }
+  32% { transform: translate(1px, -2px) rotate(0.28deg); }
+  57% { transform: translate(-2px, 1px) rotate(-0.3deg); }
+  60% { transform: translate(3px, -1px) rotate(0.35deg); }
+  61.5% { transform: translate(-4px, 2px) rotate(-0.4deg); }
+  63% { transform: translate(4px, -2px) rotate(0.3deg); }
+  64.5% { transform: translate(-3px, 1px) rotate(-0.25deg); }
+  66% { transform: translate(2px, 0) rotate(0.2deg); }
+  68% { transform: translate(0, 0) rotate(-0.15deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app[data-motion='on'] .workspace > :is(.panel, .paper) {
+    animation: possessed-panel var(--shudder-time) ease-in-out var(--shudder-delay) infinite !important;
+  }
+  .app[data-motion='on'] .workspace > :is(.panel, .paper):is(:hover, :focus-within) {
+    animation-play-state: paused !important;
+  }
+}
+
+/* User-requested palette shift away from green and beige. */
+:root {
+  --ink: #09080f;
+  --ink-raised: #16111f;
+  --ivory: #f0edf5;
+  --sage: #c6bfd2;
+  --line: #81708f;
+  --paper: #d8d7df;
+  --paper-ink: #19151f;
+  --paper-muted: #514957;
+  --paper-line: #8b8395;
+  --lime: #d9b6fa;
+  --flag-bad: #8c203b;
+  --flag-good: #50407b;
+}
+.world { filter: grayscale(0.65) hue-rotate(110deg) saturate(0.8); }
+.world-tint { background: linear-gradient(180deg, #090411b8, #1107198a 40%, #06050dc9); }
+.panel::before { background: #886996; }
+.panel::after { background: linear-gradient(155deg, #100918f5, #100b18f0 56%, #05050df2); }
+.paper { background: var(--paper); }
+.paper::before {
+  background: radial-gradient(ellipse at 4% 8%, #3a224550, transparent 24%), radial-gradient(ellipse at 100% 82%, #29203745, transparent 29%), repeating-linear-gradient(0deg, transparent 0 3px, #19102005 3px 4px);
+}
+.brand-name, .hero h1 { text-shadow: 2px 3px 0 #08040c, -1px 0 0 #a99bb7, 0 0 24px #b476db38; }
+.rail .case-row.is-selected { background: #59395765; border-left-color: #bb5678; }
+.rail-art .crew-art { filter: brightness(0.88) saturate(0.42) hue-rotate(55deg); }
+.rail-art[data-lights='1'] .crew-art { filter: brightness(0.97) saturate(0.45) hue-rotate(55deg); }
+.rail-art[data-lights='2'] .crew-art { filter: brightness(1.05) saturate(0.5) hue-rotate(55deg); }
+.rail-art[data-lights='3'] .crew-art { filter: brightness(1.12) saturate(0.55) hue-rotate(55deg); }
+.btn-lime:hover:not(:disabled) { background: #e9d4ff; }
+.vine { stroke: #89709eaa; }
+.vine-leaf { fill: #544269aa; }
+.hunt-target { background: #20112aee; }
+.hunt-target:hover { background: #382044f2; }
+.site-footer { color: #c6bfd2; }
+.app[data-motion='on'] .ghost-cat img {
+  animation: cat-frazzle 0.22s steps(2, end) infinite;
+  transform-origin: 50% 65%;
+}
+@keyframes cat-frazzle {
+  0%, 100% { transform: translate(-5px, 2px) rotate(-3deg); }
+  25% { transform: translate(6px, -3px) rotate(4deg); }
+  50% { transform: translate(-7px, -1px) rotate(-4deg); }
+  75% { transform: translate(5px, 3px) rotate(3deg); }
+}
+
+/* In calm mode roaming visitors retreat instead of parking over reading or decision controls. */
+.app[data-motion='off'] .apparition,
+.app[data-motion='off'] .ghost-cat { display: none; }
+
+/* A rare looming apparition rises, fills the viewport, then snaps back into shadow. */
+.looming-banshee {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: max(70vw, 72vh);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 60vh) scale(0.12);
+  will-change: transform, opacity;
+}
+.looming-banshee img { width: 100%; filter: drop-shadow(0 0 28px #b186df80); }
+.app[data-motion='on'] .looming-banshee { animation: banshee-loom 32s linear -6s infinite; }
+@keyframes banshee-loom {
+  0%, 30% { transform: translate(-50%, 60vh) scale(0.12) rotate(-4deg); opacity: 0; }
+  38% { transform: translate(-50%, 10vh) scale(0.28) rotate(3deg); opacity: 0.25; }
+  44% { transform: translate(-50%, -15vh) scale(0.5) rotate(-3deg); opacity: 0.55; }
+  49% { transform: translate(-50%, -32vh) scale(0.6) rotate(2deg); opacity: 0.72; }
+  53% { transform: translate(-50%, -50%) scale(1.35) rotate(-2deg); opacity: 0.95; }
+  55% { transform: translate(-50%, -50%) scale(1.55) rotate(2deg); opacity: 1; }
+  57%, 100% { transform: translate(-50%, -110vh) scale(0.06) rotate(-16deg); opacity: 0; }
+}

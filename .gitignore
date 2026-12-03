@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+*.tsbuildinfo
+
+# Local continuation notes, not part of the public submission.
+docs/RESUME_CHECKPOINT.md

@@ -1,0 +1,33 @@
+# Observed build and verification record
+
+## 2 December 2026 — Kiro implementation
+
+Kiro IDE 1.6.8 wrote the project requirements/design/tasks and steering, scaffold, fictional scenarios, reducer, scoring, validated local persistence, report builder, React components and styles. The supervised workflow and source evidence are recorded in PROVENANCE.md and the two screenshots in this folder.
+
+Codex reviewed specifications and code, then played the core app in Chrome. Findings in `docs/IMPLEMENTATION_REVIEW.md` were resolved: conditional feedback, constructive legitimate-notice feedback, repository-relative assets, real-browser dialog focus return, artwork sizing, font/import precedence and mobile layout.
+
+The full three-case browser run produced 100/100 decision score and 44% evidence coverage from a deliberate four-of-nine checks. Missed checks opened after deciding did not change the result. Reload recovery, final debrief before results, case review, report download and both reset paths were checked. The downloaded report matched the run.
+
+Kiro implemented the initial haunted stage, optional phrase hunt, independent settings and Web Audio soundscape. Codex applied the user's escalating visual direction: torn/living frames, roaming dragon and spirits, shaking cat and panels, looming banshee, ghostly type and violet/charcoal palette. Browser review caught and fixed the phrase target's hover/focus pause selector. Motion-off mode presents stationary hunt targets.
+
+Codex added The Real Horror guide and case consequences, and integrated the original Suno recording as a separately controlled opera. Official recovery guidance was checked live. The guide's links, keyboard focus return, narrow screens and independence from score were verified.
+
+## 3 December 2026 — release preparation
+
+Codex corrected a race where an interrupted old play request could reset a newer opera attempt, and corrected media-test cleanup ordering. The new test reproduces rapid on/off/on with an older rejected promise.
+
+- `npm test`: **142 passed, 10 files**; no media-pause warning after the cleanup correction.
+- `npm run build`: passed TypeScript checking and Vite production build.
+- Explicit `npm run typecheck` and final hosted-browser results are recorded at publication below.
+
+Prior production-browser checks: 390px and 320px widths without horizontal overflow; reduced-motion initial state; stationary phrase catches; all three panel animations; pointer-transparent art; image loading; guide focus restoration; manual banshee call; zero-volume slider; Web Audio context running then closed after mute; actual recorded-opera playback then pause. Older console entries came from extension message-channel errors; no new app error was observed in that check.
+
+Screenshots and concept comparison are recorded in `docs/design/DESIGN.md`. The final appearance intentionally differs from the original restrained concept because the user explicitly requested full-screen haunting and a year-round identity.
+
+## Scope and limitations
+
+Tests verify software behaviour, not whether a sound is frightening or whether players can reliably detect real fraud. Scenarios are fixed and simulated, with no external detection service. Automated checks do not substitute for cross-browser/device accessibility testing. No final Devpost submission or public YouTube video is claimed by this build record.
+
+## Publication
+
+Pending repository push, hosted verification and Devpost draft refresh at the time this log was written. Update with observed results after publication.

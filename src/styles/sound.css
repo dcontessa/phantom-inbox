@@ -1,0 +1,39 @@
+/* Ghoul sound controls: volume range and the Summon a scare button. Kept separate from the
+   Codex-owned visual stylesheets. */
+.sound-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  padding: 8px 0 0;
+  color: var(--sage);
+  font-size: 0.95rem;
+}
+
+.sound-controls label {
+  color: var(--ivory);
+}
+
+.sound-controls input[type='range'] {
+  width: clamp(120px, 18vw, 220px);
+  min-height: 32px;
+  accent-color: var(--lime);
+  cursor: pointer;
+}
+
+.sound-controls .sound-value {
+  min-width: 3ch;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .sound-controls {
+    justify-content: flex-start;
+  }
+
+  .sound-controls input[type='range'] {
+    flex: 1 1 140px;
+  }
+}
