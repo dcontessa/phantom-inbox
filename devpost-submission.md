@@ -1,13 +1,13 @@
 # Phantom Inbox submission packet
 
-Devpost project 1330697, Costume Contest. Draft only; final entry has not been submitted.
+Devpost submission 1330697, Costume Contest. **Submitted to Kiroween 2026 on 3 December 2026.** Devpost confirmed “Project submitted!” and the project page displays “SUBMITTED TO — Kiroween 2026.”
 
 ## Links
 
 - Play: https://dcontessa.github.io/phantom-inbox/
 - Source: https://github.com/dcontessa/phantom-inbox
-- Devpost preview: https://devpost.com/software/phantom-inbox
-- Demo video: still required. No public YouTube video exists yet. `docs/DEMO_PLAN.md` is a 2m40s shot plan, not a finished video.
+- Devpost project: https://devpost.com/software/phantom-inbox
+- Demo video: https://www.youtube.com/watch?v=joiNQDUr-dI — narrated, captioned 2m23s walkthrough. Public visibility and completed HD processing verified in YouTube Studio; playback and the saved Devpost embed verified.
 
 ## Pitch and story
 
@@ -37,9 +37,9 @@ New project begun on 2 December 2026. No code imported from another hackathon pr
 
 - Source repository and public demo published and verified.
 - Project story refreshed and saved in Devpost; category Costume Contest and supplied eligibility/survey answers already saved.
-- Hosted demo link, updated Kiro/testing disclosures, thumbnail and four captioned gallery images saved and reopened successfully. Gallery order: haunted inbox, invoice evidence, actual Kiro workflow, survival guide. Public preview displays the updated story and links while the competition entry remains incomplete.
-- Still required: public YouTube demo under three minutes, final completeness review and final submission/terms confirmation.
-- No final submission is claimed. Personal eligibility answers are kept out of this public source packet.
+- Hosted demo link, updated Kiro/testing disclosures, thumbnail and four captioned gallery images saved and reopened successfully. Gallery order: haunted inbox, invoice evidence, actual Kiro workflow, survival guide. The public project displays the updated story, links and YouTube demo.
+- Public YouTube demo added and validated. Required eligibility declarations saved; final rules/terms accepted with explicit submitter approval. Devpost confirmed successful submission.
+- Submission is complete. Personal eligibility answers are kept out of this public source packet.
 
 ## Limitations
 

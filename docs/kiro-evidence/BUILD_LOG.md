@@ -26,7 +26,7 @@ Screenshots and concept comparison are recorded in `docs/design/DESIGN.md`. The 
 
 ## Scope and limitations
 
-Tests verify software behaviour, not whether a sound is frightening or whether players can reliably detect real fraud. Scenarios are fixed and simulated, with no external detection service. Automated checks do not substitute for cross-browser/device accessibility testing. No final Devpost submission or public YouTube video is claimed by this build record.
+Tests verify software behaviour, not whether a sound is frightening or whether players can reliably detect real fraud. Scenarios are fixed and simulated, with no external detection service. Automated checks do not substitute for cross-browser/device accessibility testing. Publication and submission evidence is recorded below.
 
 ## Publication
 
@@ -38,4 +38,17 @@ Tests verify software behaviour, not whether a sound is frightening or whether p
 - Typography follow-up: Creepster now also styles panel/game headings and the survival-guide title; message text, evidence, controls and recovery advice retain readable faces. Chrome checked 1440px desktop, 390px and 320px mobile, with no horizontal overflow. Guide opening/closing worked; observed console warnings/errors originated in installed browser extensions.
 - Follow-up screenshot review found a selected guide-tab hover rule reducing contrast. Corrected the selector; Chrome verified white text on dark purple while selected/hovered, and the production build passed.
 - Final Pages deploy: `gh-pages` commit `9c0c7e9`; hosted Chrome confirmed the updated heading font and guide-tab contrast.
-- Devpost project story, demo/repository URLs, Kiro/testing/asset disclosures, thumbnail and four captioned gallery images saved and reopened successfully. Preview shows the correct gallery order and story, with the entry explicitly marked incomplete. Submission still requires its public YouTube demo and final review. Details are in `devpost-submission.md`.
+- Devpost project story, demo/repository URLs, Kiro/testing/asset disclosures, thumbnail and four captioned gallery images saved and reopened successfully. At that preparation stage the entry was still a draft; video publication and final submission are recorded below. Details are in `devpost-submission.md`.
+
+## 3 December 2026 — Demo video prepared
+
+- Recorded the actual hosted app: optional phrase hunt, independent controls, all three cases and nine evidence checks, 100/100 results, report download and survival guide. Used actual Kiro workflow screenshots as clearly labeled development evidence.
+- Rendered a 143.121-second 1920×1080 H.264/AAC video with synthetic narration, burned-in captions and the original Suno score. Reviewed twelve sampled frames, verified complete audio decoding and measured peak level at -3.3 dB; Chrome playback advanced without a media error. Subjective audio quality still benefits from creator review.
+- Imported the finished video into vidIQ and saved a YouTube draft. The creator subsequently approved the exact public video, completed YouTube verification and approved final Devpost terms/submission. Production assets remain outside the app repository in the sibling `Phantom-Inbox-Video` folder.
+
+## 3 December 2026 — Video published and entry submitted
+
+- Public video: https://www.youtube.com/watch?v=joiNQDUr-dI. YouTube Studio displayed Public visibility and completed SD/HD processing. The watch page played the 2m23s demo. Publishing charged zero vidIQ credits.
+- Saved the YouTube URL in Devpost, reopened the public preview and confirmed its embedded video. Completed the required eligibility declarations using the submitter’s supplied details and approval.
+- Accepted the final Official Rules and Devpost Terms of Service after explicit action-time confirmation, then submitted. Devpost displayed “Project submitted!” and “SUBMITTED TO — Kiroween 2026.” No incomplete-submission badge remained.
+- The confirmed editing deadline is 4 December 2026, 2 PM Pacific / 5 PM Eastern (5 December, 6 AM Malaysia). The finalization notice prohibits changes to the entry and linked materials after that deadline until winners are announced.

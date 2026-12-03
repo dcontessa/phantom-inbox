@@ -26,7 +26,7 @@
 - [x] Final local check: 142 tests, typecheck and production build pass on 3 December 2026.
 - [x] Public deployment and hosted verification (Codex).
 - [x] Devpost draft refresh with screenshots and hosted demo (Codex).
-- [ ] Public YouTube demo under three minutes.
-- [ ] Final entry review and submission.
+- [x] Public YouTube demo under three minutes; visibility, playback and Devpost embed verified (3 December 2026).
+- [x] Final entry review and submission; Devpost confirmed “Project submitted!” (3 December 2026).
 
 Completion marks reflect observed work, not a claim that all tasks were Kiro-authored. See the provenance and build log.
