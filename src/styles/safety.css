@@ -6,7 +6,8 @@
 .safety-guide a { color: #4e2468; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .safety-intro { font-size: 1.2rem; font-weight: 700; }
 .safety-switch { display: flex; flex-wrap: wrap; gap: 8px; }
-.safety-switch [aria-pressed='true'] { background: #2d173f; color: #fff; border-color: #2d173f; }
+.safety-switch .btn[aria-pressed='true'],
+.safety-switch .btn[aria-pressed='true']:hover { background: #2d173f; color: #fff; border-color: #2d173f; }
 .safety-stakes { display: grid; gap: 14px; }
 .safety-stakes section, .safety-urgent { border-left: 4px solid #704486; padding: 4px 16px 12px; background: #eee8f3; }
 .safety-urgent { border-color: #923452; }
