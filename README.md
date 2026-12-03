@@ -4,6 +4,8 @@
 
 Built for Kiroween 2026, Costume Contest. [Public demo](https://dcontessa.github.io/phantom-inbox/) · [Repository](https://github.com/dcontessa/phantom-inbox)
 
+![Phantom Inbox running in Chrome](docs/screenshots/haunted-inbox.jpg)
+
 ## Play
 
 No account, credentials or installation needed. Pick one of three fictional messages, use the investigation desk, then choose a response. Each decision locks its score and evidence coverage. Read the debrief, finish all three cases and download the training report.

@@ -52,3 +52,5 @@ Compared the original primary-concept.png and the saved working-app screenshot f
 Above-fold copy additions: “The night shift never ends”; Haunting/Ghoul sound/Ghoul volume; Opera and Suno credit; “The haunt is fictional. The lessons stay with you”; “The Real Horror · scam survival guide”. Original hero and supporting sentence remain. These authorized additions move the panels lower than the initial concept, so shorter desktop viewports scroll.
 
 Reference mismatch is intentional and documented: the user rejected the restrained appearance and requested animated full-screen haunting. With motion off, decorations stop or disappear and the lesson remains operable. The survival guide uses a calm, opaque reading surface above the artwork.
+
+Typography follow-up, 3 December: extended Creepster to the inbox, investigation, decision, phrase-hunt, results and survival-guide title headings after the user asked about the font. Email subjects, message text, evidence and recovery instructions retain their reading faces. Chrome checks at 1440, 390 and 320px confirmed the headings fit; the guide remains readable and scrollable.

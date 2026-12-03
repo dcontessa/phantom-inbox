@@ -30,4 +30,12 @@ Tests verify software behaviour, not whether a sound is frightening or whether p
 
 ## Publication
 
-Pending repository push, hosted verification and Devpost draft refresh at the time this log was written. Update with observed results after publication.
+- Source published to https://github.com/dcontessa/phantom-inbox (full implementation commit `898cb83`; heading refinement `c89c68f`).
+- GitHub Pages deployed at https://dcontessa.github.io/phantom-inbox/; initial deployment action completed successfully.
+- Hosted Chrome exercise: all three cases, all nine checks, all final debriefs, results **100/100 decision score and 100% evidence coverage (9/9)**. Results survived reload; sound controls remained off. The new QA session was then restarted through its confirmation dialog.
+- Actual hosted opera playback: metadata duration 178.0135 seconds, readyState 4, playback time advancing; mute worked. Artwork and the self-hosted Creepster font loaded.
+- `npm run typecheck`: passed. `npm run build`: passed again after the typography refinement.
+- Typography follow-up: Creepster now also styles panel/game headings and the survival-guide title; message text, evidence, controls and recovery advice retain readable faces. Chrome checked 1440px desktop, 390px and 320px mobile, with no horizontal overflow. Guide opening/closing worked; observed console warnings/errors originated in installed browser extensions.
+- Follow-up screenshot review found a selected guide-tab hover rule reducing contrast. Corrected the selector; Chrome verified white text on dark purple while selected/hovered, and the production build passed.
+- Final Pages deploy: `gh-pages` commit `9c0c7e9`; hosted Chrome confirmed the updated heading font and guide-tab contrast.
+- Devpost project story, demo/repository URLs, Kiro/testing/asset disclosures, thumbnail and four captioned gallery images saved and reopened successfully. Preview shows the correct gallery order and story, with the entry explicitly marked incomplete. Submission still requires its public YouTube demo and final review. Details are in `devpost-submission.md`.

@@ -24,8 +24,8 @@
 - [x] Codex: The Real Horror guide, case consequences and score-independent guide tests.
 - [x] Codex: original Suno recording integration, separate controls and playback-lifecycle tests.
 - [x] Final local check: 142 tests, typecheck and production build pass on 3 December 2026.
-- [ ] Public deployment and hosted verification (Codex).
-- [ ] Devpost draft refresh with screenshots and hosted demo (Codex).
+- [x] Public deployment and hosted verification (Codex).
+- [x] Devpost draft refresh with screenshots and hosted demo (Codex).
 - [ ] Public YouTube demo under three minutes.
 - [ ] Final entry review and submission.
 

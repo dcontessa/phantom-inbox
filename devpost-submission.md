@@ -1,67 +1,46 @@
-# Phantom Inbox
+# Phantom Inbox submission packet
 
-Working submission packet. Devpost draft only; final entry has not been submitted.
+Devpost project 1330697, Costume Contest. Draft only; final entry has not been submitted.
 
-## One-line Summary
+## Links
+
+- Play: https://dcontessa.github.io/phantom-inbox/
+- Source: https://github.com/dcontessa/phantom-inbox
+- Devpost preview: https://devpost.com/software/phantom-inbox
+- Demo video: still required. No public YouTube video exists yet. `docs/DEMO_PLAN.md` is a 2m40s shot plan, not a finished video.
+
+## Pitch and story
+
 A haunted inbox where small-business teams inspect suspicious messages, verify the evidence and practise safer decisions—before a real scam arrives. Built with Kiro.
 
-## Problem
-A familiar sender, a pressing deadline and an ordinary invoice can make a dangerous request feel routine. Small-business staff need practice deciding what to check, not another list of suspicious words.
+Full project story: `docs/DEVPOST_STORY.md`. It describes the three evidence-driven cases, separate frozen decision/evidence results, debriefs and report export, optional phrase hunt, year-round haunted visuals, synthesized ghoul sounds, original Suno opera and The Real Horror survival guide.
 
-## Solution
-Phantom Inbox turns an after-hours office into a short investigation. Three fictional messages cover a compromised supplier mailbox, director impersonation requesting gift-card codes, and a genuine account notice. The learner inspects evidence and chooses a response, then sees what happened and why.
+## Technology requirement
 
-## Why This Matters
-The important habit is independent verification. A matching address can belong to a compromised mailbox; ominous language can appear in a real notice. The lesson is to judge evidence rather than appearances.
+Kiro IDE 1.6.8 authored the root `.kiro` requirements, design, tasks and steering files, the core React/TypeScript application, fictional scenarios, pure reducer/scoring/storage/report logic, evidence dialogs, debriefs/results, initial haunted stage, phrase hunt, Web Audio engine and main automated test suites. The repo contains actual Kiro workflow screenshots and provenance in `docs/kiro-evidence`.
 
-## How We Used AI
-Kiro IDE 1.6.8 is the development tool. It created requirements, design, task and steering documents in the root .kiro directory and is implementing the React/TypeScript application and its tests. Completion and validation results must be updated after the build finishes. No runtime AI service is used: the training cases are deterministic and fictional.
+Codex directed and reviewed the workflow, performed browser verification, applied later visual refinements, and implemented the survival guide and recorded-opera player with tests. OpenAI image generation produced the artwork; Suno generated the original recorded score. No Kiro Crew, hooks, powers, MCP integrations, property-based testing or runtime AI are claimed.
 
-OpenAI image generation produced the visual concept and original office-ghost artwork. These are development/design assets, not Kiro-generated images.
+## Testing instructions
 
-## How We Used Codex
-Codex prepared the product brief and visual direction, operated Kiro at the user's request, reviewed its specifications and code, and handles verification, GitHub publication and the Devpost draft. See docs/kiro-evidence/PROVENANCE.md for the distinction between observed contributions.
+No login, credentials, API key or installation needed. Open the public demo. Inspect all three pieces of evidence in the invoice case, then choose Verify independently. Inspect the director case and Report as suspicious. Inspect the genuine notice, open the simulated bookmarked service and Verify independently. Read each debrief, open results, review cases and download the report.
 
-## Key Features
-Build in progress; verify before publishing these claims:
-- Three cases with distinct evidence and decision feedback.
-- Separate decision score and evidence coverage, frozen when a decision is made.
-- Case-by-case debrief and practical safety checklist.
-- Downloadable plain-text training report.
-- Local progress recovery, help and confirmed restart.
-- Responsive interface and keyboard-operable evidence dialogs.
+Optional: catch a weaving phrase; use Haunting to stop motion, Ghoul sound for synthesized calls or Opera for the original recording. Both sound controls start off. Open The Real Horror for prevention, possible consequences and recovery steps; it does not affect the score. All checks and calls within cases are simulated.
 
-## Architecture
-React and TypeScript on Vite. Fictional scenario content is separate from a pure reducer and scoring rules. Browser localStorage is best-effort and validated on load. No backend, inbox connection, authentication, payment, real email or live security detection.
+On 3 December: 142 tests across 10 files, explicit TypeScript check and production build passed. Hosted Chrome playthrough produced 100/100 decisions and 9/9 evidence checks, with reload persistence and actual opera playback verified. Desktop and 390/320px layouts checked. These are software checks, not evidence of real-world scam detection effectiveness.
 
-## Testing Instructions
-Pending final verification. Intended route: open the app, inspect the sender and revised invoice, call the saved supplier contact, then choose Verify independently. Continue through the director impersonation and genuine-notice cases. Read the final debrief before opening results. Review earlier cases and download the report. No login or credentials are needed.
+## Pre-existing work and assets
 
-## Public Demo Link
-TODO: deploy and verify the working application.
+New project begun on 2 December 2026. No code imported from another hackathon project. Standard React, TypeScript, Vite, Vitest and Lucide dependencies; self-hosted Creepster font under its OFL licence. New generated artwork and original Suno score have separate attribution and usage notices in `ASSET_NOTICES.md` and `docs/AUDIO_PROVENANCE.md`. Do not blanket-license those assets as MIT.
 
-## Public Repository Link
-https://github.com/dcontessa/phantom-inbox
+## Submission readiness
 
-Repository created; implementation has not yet been pushed.
+- Source repository and public demo published and verified.
+- Project story refreshed and saved in Devpost; category Costume Contest and supplied eligibility/survey answers already saved.
+- Hosted demo link, updated Kiro/testing disclosures, thumbnail and four captioned gallery images saved and reopened successfully. Gallery order: haunted inbox, invoice evidence, actual Kiro workflow, survival guide. Public preview displays the updated story and links while the competition entry remains incomplete.
+- Still required: public YouTube demo under three minutes, final completeness review and final submission/terms confirmation.
+- No final submission is claimed. Personal eligibility answers are kept out of this public source packet.
 
-## Demo Video
-TODO: record and publish a public YouTube demo under three minutes. A 2m30s outline is in docs/DEMO_PLAN.md. No video exists yet.
+## Limitations
 
-## Screenshot Shot List
-Capture the implemented app: initial inbox, invoice comparison, independently verified legitimate notice, and completed results. Do not present the generated visual concept as a working-app screenshot.
-
-## Submission Readiness Notes
-The project name and pitch are saved in Devpost. Remaining: finish and verify the Kiro implementation; publish repository and demo; save the accurate write-up; add screenshots and public demo video; obtain the user's personal eligibility and survey answers; review final rules/terms before the final submission action.
-
-## Known Limitations
-Educational simulation with three fixed scenarios. It cannot scan mail or determine whether a real message is safe. Scores reflect this exercise's rules, not certification. All people, organizations and messages are fictional; checks and calls are simulated.
-
-## TODO Official Form Fields
-Category: Costume Contest.
-
-Technology requirement: describe Kiro IDE specs, steering, application and test authorship with verified evidence. Do not claim Kiro Crew, hooks, MCP integrations, property-based testing or powers unless actually used.
-
-Pre-existing work: new project started on 2 December 2026. Standard libraries plus newly generated original artwork. No code imported from other hackathon projects.
-
-User answers needed: country of residence, individual/team/organization, AWS employment, Kiroween 2025 registration, and the two experience survey responses. Leave unrelated bonus prizes unselected.
+Three fixed fictional scenarios; no backend, account system, inbox integration, real email scanning or live threat detection. Browser-local progress can be edited and is not a secure assessment record. Scores reflect this exercise, not certification. Reporting guidance is informational; the app does not contact a bank or emergency service. Guidance sources and jurisdiction labels appear in the guide.
