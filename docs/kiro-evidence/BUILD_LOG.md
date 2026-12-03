@@ -52,3 +52,11 @@ Tests verify software behaviour, not whether a sound is frightening or whether p
 - Saved the YouTube URL in Devpost, reopened the public preview and confirmed its embedded video. Completed the required eligibility declarations using the submitter’s supplied details and approval.
 - Accepted the final Official Rules and Devpost Terms of Service after explicit action-time confirmation, then submitted. Devpost displayed “Project submitted!” and “SUBMITTED TO — Kiroween 2026.” No incomplete-submission badge remained.
 - The confirmed editing deadline is 4 December 2026, 2 PM Pacific / 5 PM Eastern (5 December, 6 AM Malaysia). The finalization notice prohibits changes to the entry and linked materials after that deadline until winners are announced.
+
+## 3 December 2026 — ElevenLabs narration revision published
+
+- The creator chose the lively Jessica voice from ElevenLabs, then reviewed the finished replacement and explicitly approved public publication and the Devpost update. The factual script and app footage are unchanged; scene timing and captions follow the new narration, and the music mix is lower.
+- Published replacement: https://www.youtube.com/watch?v=XBHSPXy59RU — 144.466667 seconds, 1920×1080 H.264/AAC. YouTube Studio confirmed Public visibility and completed HD processing; watch-page playback worked. The description credits ElevenLabs Jessica (Eleven v4).
+- Checked transcript coverage, six sampled frames, full audio decoding and a -0.8 dB audio peak. Local Chrome playback advanced without media errors. These checks do not substitute for subjective listening; the creator approved the voice sample and finished cut.
+- Saved the new demo URL in the existing Devpost entry and reopened the project page: its iframe references the new video and the page still displays “SUBMITTED TO — Kiroween 2026.” The original YouTube upload remains unchanged.
+- No application code changed. The new production files remain outside this repository, under `Phantom-Inbox-Video/voiceover-v2` and `Phantom-Inbox-Video/render-v2`.

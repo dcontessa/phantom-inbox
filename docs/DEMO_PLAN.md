@@ -1,8 +1,8 @@
 # Phantom Inbox demo plan
 
-Rendered 3 December 2026: **2 minutes 23 seconds**, 1920×1080 H.264/AAC, narrated and captioned. Real hosted-app footage covers all three cases, 100/100 decisions and 9/9 evidence, the report download, survival guide and actual Kiro workflow screenshots. Playback was verified in Chrome. Published publicly on Dr. Caroline Ang’s YouTube channel: https://www.youtube.com/watch?v=joiNQDUr-dI. Public visibility and HD processing were verified in YouTube Studio. The URL is saved in Devpost and the Kiroween entry was successfully submitted on 3 December 2026.
+Rendered 3 December 2026: **2 minutes 24 seconds**, 1920×1080 H.264/AAC, narrated with the creator-selected ElevenLabs Jessica voice and retimed captions. Real hosted-app footage covers all three cases, 100/100 decisions and 9/9 evidence, the report download, survival guide and actual Kiro workflow screenshots. Playback was verified in Chrome. Published publicly on Dr. Caroline Ang’s YouTube channel: https://www.youtube.com/watch?v=XBHSPXy59RU. Public visibility and HD processing were verified in YouTube Studio. The replacement URL is saved in Devpost; the project still displays “SUBMITTED TO — Kiroween 2026” after this update on 3 December 2026.
 
-Production deliverable: `Phantom-Inbox-Video/render/Phantom-Inbox-Kiroween-Demo.mp4`, stored in a sibling production folder alongside the script, subtitles, render manifest and published YouTube description. Raw footage is kept outside the application repository.
+Production deliverable: `Phantom-Inbox-Video/render-v2/Phantom-Inbox-Kiroween-Demo-ElevenLabs.mp4`, stored in a sibling production folder alongside the script, subtitles, render manifest and published YouTube description. Raw footage is kept outside the application repository.
 
 Original shot plan below targeted 2 minutes 40 seconds. The final edit is shorter; the hackathon requires a public YouTube demo under three minutes.
 

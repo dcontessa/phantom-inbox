@@ -7,7 +7,7 @@ Devpost submission 1330697, Costume Contest. **Submitted to Kiroween 2026 on 3 D
 - Play: https://dcontessa.github.io/phantom-inbox/
 - Source: https://github.com/dcontessa/phantom-inbox
 - Devpost project: https://devpost.com/software/phantom-inbox
-- Demo video: https://www.youtube.com/watch?v=joiNQDUr-dI — narrated, captioned 2m23s walkthrough. Public visibility and completed HD processing verified in YouTube Studio; playback and the saved Devpost embed verified.
+- Demo video: https://www.youtube.com/watch?v=XBHSPXy59RU — 2m24s walkthrough with ElevenLabs Jessica narration and retimed captions. Public visibility and completed HD processing verified in YouTube Studio; playback and the saved Devpost embed verified.
 
 ## Pitch and story
 
